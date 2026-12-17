@@ -1,69 +1,45 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <section className="hero">
+      <span className="badge">요리 초보도 쉽게</span>
+
+      <h1>
+        오늘 뭐 먹을지
+        <br />
+        고민될 때 🍳
+      </h1>
+
+      <p>
+        간단하게 만들 수 있는 레시피를 찾아보고,
+        <br />
+        마음에 드는 요리는 찜해두세요.
+      </p>
+
+      <Link href="/recipes" className="primary-button">
+        레시피 보러 가기
+      </Link>
+
+      <div className="feature-grid">
+        <article className="feature-card">
+          <span className="feature-icon">🔍</span>
+          <h2>쉽게 찾기</h2>
+          <p>먹고 싶은 요리를 검색해요.</p>
+        </article>
+
+        <article className="feature-card">
+          <span className="feature-icon">🥗</span>
+          <h2>간단한 요리</h2>
+          <p>재료와 조리 순서를 확인해요.</p>
+        </article>
+
+        <article className="feature-card">
+          <span className="feature-icon">❤️</span>
+          <h2>찜해두기</h2>
+          <p>다음에 만들 요리를 저장해요.</p>
+        </article>
+      </div>
+    </section>
   );
 }
